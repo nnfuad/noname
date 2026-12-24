@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #0b0509;
+    color: #fff1f2;
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0b0509;
+    color: #fff1f2;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    max-width: 100%;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  /* Custom thin crimson scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(244, 63, 94, 0.35) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(244, 63, 94, 0.35);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(251, 113, 133, 0.55);
+  }
+}
+
+/* Tactile feedback & mobile motion keyframes */
+@keyframes tactile-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  16% {
+    transform: translate3d(-6px, 0, 0) rotate(-0.6deg);
+  }
+  32% {
+    transform: translate3d(6px, 0, 0) rotate(0.6deg);
+  }
+  48% {
+    transform: translate3d(-5px, 0, 0) rotate(-0.4deg);
+  }
+  64% {
+    transform: translate3d(4px, 0, 0) rotate(0.4deg);
+  }
+  80% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+@keyframes tactile-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+  20% {
+    transform: scale(1.015);
+    box-shadow: 0 0 28px 2px rgba(244, 63, 94, 0.22);
+  }
+  40% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+  62% {
+    transform: scale(1.012);
+    box-shadow: 0 0 22px 1px rgba(251, 113, 133, 0.18);
+  }
+}
+
+@keyframes tactile-dodge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  35% {
+    transform: translate3d(0, -3px, 0) scale(1.006);
+  }
+  70% {
+    transform: translate3d(0, 1px, 0);
+  }
+}
+
+@keyframes card-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes floating-petal {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(4deg);
+  }
+}
+
+@layer utilities {
+  .animate-tactile-shake {
+    animation: tactile-shake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  .animate-tactile-heartbeat {
+    animation: tactile-heartbeat 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-tactile-dodge {
+    animation: tactile-dodge 0.28s ease-out both;
+  }
+
+  .animate-card-enter {
+    animation: card-enter 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-floating-petal {
+    animation: floating-petal 4.2s ease-in-out infinite;
+  }
+
+  .roja-glass {
+    background: linear-gradient(
+      180deg,
+      rgba(43, 13, 27, 0.82) 0%,
+      rgba(22, 7, 15, 0.88) 55%,
+      rgba(13, 4, 9, 0.92) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(253, 164, 175, 0.2);
+  }
+
+  .safe-top {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-x {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .safe-shell {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tactile-shake,
+  .animate-tactile-heartbeat,
+  .animate-tactile-dodge,
+  .animate-card-enter,
+  .animate-floating-petal {
+    animation: none !important;
+  }
+}

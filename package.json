@@ -1,0 +1,45 @@
+{
+  "name": "nosub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first romantic interactive experience for Enaya Islam Roja",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nnfuad/noname.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/nnfuad/noname/issues"
+  },
+  "homepage": "https://github.com/nnfuad/noname#readme",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
